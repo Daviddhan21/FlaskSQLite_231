@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daftar Buku</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>📚 Daftar Buku</h2>
+        <a href="/add" class="btn-add">+ Tambah Buku</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Judul Buku</th>
+                <th>Penulis</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td><strong>{{ book.judul }}</strong></td>
+                <td>{{ book.penulis }}</td>
+                <td>
+                    <a href="/edit/{{ book.id }}" class="btn-edit">Edit</a>
+                    <a href="/delete/{{ book.id }}" class="btn-delete">Hapus</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
